@@ -1,0 +1,57 @@
+name: 버그 알리기
+description: 앱이 이상하게 움직이거나 오류가 날 때 알려 주세요.
+title: "[버그] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **논문 내용이나 API 키는 적지 마세요.** 여기에 쓴 글과 그림은 누구나 볼 수 있습니다.
+  - type: input
+    id: version
+    attributes:
+      label: 앱 버전
+      description: 앱 상단 '연구 서재' 이름 옆에 보이는 버전 글자를 적어 주세요.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 설치판·포터블
+      options:
+        - 설치판(Setup)
+        - 포터블(portable)
+        - 잘 모르겠음
+    validations:
+      required: true
+  - type: textarea
+    id: doing
+    attributes:
+      label: 무엇을 하다가
+      description: 어떤 화면에서 무엇을 눌렀는지 순서대로 적어 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 어떻게 됐나요
+      description: 오류 글이 있으면 그대로 옮겨 주세요. 화면 캡처를 끌어다 놓을 수 있습니다(캡처에 논문 내용이나 개인 정보가 보이면 가려 주세요).
+    validations:
+      required: true
+  - type: dropdown
+    id: again
+    attributes:
+      label: 다시 해도 같은가요
+      options:
+        - 매번 그래요
+        - 가끔 그래요
+        - 한 번만 그랬어요
+    validations:
+      required: false
+  - type: input
+    id: windows
+    attributes:
+      label: Windows 버전(선택)
+      description: 예) Windows 11
+    validations:
+      required: false
